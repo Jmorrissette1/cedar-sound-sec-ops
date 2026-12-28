@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "environment": "Cedar Sound",
+  "mode": "simulated",
+  "asOf": "2026-12-28T20:00:00Z",
+  "inventory": [
+    {
+      "name": "Windows workstations",
+      "source": "AD + Intune reconciliation",
+      "discovered": 700,
+      "decommissioned": 0,
+      "unsupported": 0,
+      "enrolled": 652
+    },
+    {
+      "name": "Managed servers",
+      "source": "AD + endpoint inventory",
+      "discovered": 85,
+      "decommissioned": 0,
+      "unsupported": 0,
+      "enrolled": 70
+    },
+    {
+      "name": "Cloud workloads",
+      "source": "Azure inventory + endpoint inventory",
+      "discovered": 65,
+      "decommissioned": 0,
+      "unsupported": 0,
+      "enrolled": 43
+    },
+    {
+      "name": "Network appliances",
+      "source": "Network discovery",
+      "discovered": 50,
+      "decommissioned": 0,
+      "unsupported": 50,
+      "enrolled": 0
+    },
+    {
+      "name": "Retired assets",
+      "source": "Asset register",
+      "discovered": 100,
+      "decommissioned": 100,
+      "unsupported": 0,
+      "enrolled": 0
+    }
+  ],
+  "findings": [
+    {
+      "id": "CS-101",
+      "title": "Exposed application dependency",
+      "asset": "APP-01",
+      "severity": "Critical",
+      "exposure": "Internet-facing",
+      "owner": "Applications",
+      "detected": "2026-12-20",
+      "due": "2026-12-23",
+      "status": "In progress",
+      "action": "Apply vendor update in staging, then release through change control.",
+      "verification": "Authenticated rescan and application smoke test.",
+      "evidence": "Simulated scanner finding; no remediation evidence yet."
+    },
+    {
+      "id": "CS-102",
+      "title": "Privileged server patch missing",
+      "asset": "SRV-02",
+      "severity": "Critical",
+      "exposure": "Internal / privileged",
+      "owner": "Infrastructure",
+      "detected": "2026-12-27",
+      "due": "2026-12-30",
+      "status": "Open",
+      "action": "Assess dependency and maintenance impact; deploy approved security update.",
+      "verification": "Authenticated rescan, service health and patch inventory.",
+      "evidence": "Simulated authenticated scanner result."
+    },
+    {
+      "id": "CS-103",
+      "title": "Outdated endpoint software",
+      "asset": "WS-042",
+      "severity": "High",
+      "exposure": "Internal",
+      "owner": "Endpoint",
+      "detected": "2026-12-18",
+      "due": "2026-12-25",
+      "status": "Awaiting verification",
+      "action": "Deploy tested managed application update.",
+      "verification": "Check installed version and rescan within seven days.",
+      "evidence": "Simulated deployment success; rescan still pending."
+    },
+    {
+      "id": "CS-104",
+      "title": "Legacy application dependency",
+      "asset": "LEGACY-01",
+      "severity": "High",
+      "exposure": "Segmented",
+      "owner": "Applications",
+      "detected": "2026-12-24",
+      "due": "2026-12-31",
+      "status": "Exception review",
+      "action": "Document business need, segmentation and proposed replacement date.",
+      "verification": "Validate compensating controls before risk acceptance.",
+      "evidence": "Simulated request; risk acceptance has not been approved."
+    },
+    {
+      "id": "CS-105",
+      "title": "Endpoint security agent out of date",
+      "asset": "WS-017",
+      "severity": "High",
+      "exposure": "Internal",
+      "owner": "Endpoint",
+      "detected": "2026-12-23",
+      "due": "2026-12-30",
+      "status": "In progress",
+      "action": "Repair management channel and deploy supported agent version.",
+      "verification": "Agent health check and version inventory.",
+      "evidence": "Simulated inventory mismatch."
+    },
+    {
+      "id": "CS-106",
+      "title": "Unnecessary service enabled",
+      "asset": "SRV-04",
+      "severity": "Medium",
+      "exposure": "Internal",
+      "owner": "Infrastructure",
+      "detected": "2026-12-19",
+      "due": "2027-01-18",
+      "status": "Open",
+      "action": "Confirm dependency and disable service through change control.",
+      "verification": "Configuration scan and functional testing.",
+      "evidence": "Simulated configuration baseline finding."
+    },
+    {
+      "id": "CS-107",
+      "title": "Unsupported browser extension",
+      "asset": "WS-031",
+      "severity": "Medium",
+      "exposure": "Internal",
+      "owner": "Endpoint",
+      "detected": "2026-12-12",
+      "due": "2027-01-11",
+      "status": "Verified",
+      "action": "Remove extension using managed configuration.",
+      "verification": "Inventory confirms absence; simulated rescan passed.",
+      "evidence": "Simulated evidence: clean rescan dated 2026-12-26.",
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "CS-108",
+      "title": "Configuration documentation drift",
+      "asset": "SRV-03",
+      "severity": "Low",
+      "exposure": "Internal",
+      "owner": "Infrastructure",
+      "detected": "2026-12-21",
+      "due": "2027-02-19",
+      "status": "Open",
+      "action": "Reconcile approved baseline and document deviation.",
+      "verification": "Peer review and configuration comparison.",
+      "evidence": "Simulated governance review."
+    }
+  ],
+  "identity": [
+    {
+      "name": "Privileged access",
+      "status": "Design",
+      "detail": "Delegate user management through a scoped OU and custom role group; avoid Domain Admin for routine tasks."
+    },
+    {
+      "name": "Conditional Access",
+      "status": "Design",
+      "detail": "Evaluate sign-in context, require appropriate authentication and compliant devices; stage in report-only and exclude monitored emergency access."
+    },
+    {
+      "name": "Device compliance",
+      "status": "Design",
+      "detail": "Intune evaluates device posture and reports compliance; Conditional Access consumes it when making access decisions."
+    },
+    {
+      "name": "Win32 deployment",
+      "status": "Design",
+      "detail": "Package a non-Store installer as .intunewin; configure silent install, detection, requirements and pilot assignments."
+    },
+    {
+      "name": "Account compromise",
+      "status": "Design",
+      "detail": "Contain the account, revoke sessions, review sign-in/audit evidence, investigate mailbox rules and OAuth consent, then recover and monitor."
+    }
+  ],
+  "infrastructure": [
+    {
+      "name": "DC01",
+      "role": "AD DS \u2022 DNS \u2022 Global Catalog",
+      "address": "10.50.10.10",
+      "status": "Design",
+      "checks": [
+        "AD domain discovery",
+        "DNS SRV records",
+        "SYSVOL / NETLOGON",
+        "System State backup age"
+      ]
+    },
+    {
+      "name": "DC02",
+      "role": "AD DS \u2022 DNS \u2022 Global Catalog",
+      "address": "Not assigned",
+      "status": "Planned",
+      "checks": [
+        "Replication",
+        "Site and subnet membership",
+        "DNS redundancy",
+        "Restore exercise"
+      ]
+    }
+  ]
+}

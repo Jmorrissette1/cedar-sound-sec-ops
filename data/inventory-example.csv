@@ -1,0 +1,6 @@
+name,source,discovered,decommissioned,unsupported,enrolled
+Windows workstations,AD and Intune,700,0,0,652
+Managed servers,AD and endpoint inventory,85,0,0,70
+Cloud workloads,Azure and endpoint inventory,65,0,0,43
+Network appliances,Network discovery,50,0,50,0
+Retired assets,Asset register,100,100,0,0
