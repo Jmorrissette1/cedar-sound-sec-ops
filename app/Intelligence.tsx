@@ -11,6 +11,13 @@ const details:Record<string,Detail>=snapshot.details
 const feed=snapshot.catalog
 const sorted=[...feed.data.rows].sort((a,b)=>b.added.localeCompare(a.added))
 export const exploitation=exploitationIndex(sorted)
+export function riskSignals(cve?:string){
+ const id=cve?.toUpperCase()
+ const data=id?details[id]:undefined
+ const signal=exploitation.lookup(id)
+ return {exploited:signal.knownExploited==='Yes',ransomware:signal.ransomware==='Known',
+  epss:data?.first.failed?undefined:data?.first.data?.score,cvss:data?.nist.failed?undefined:data?.nist.data?.cvss31??undefined}
+}
 export const catalogVersion=feed.data.version
 const byID=new Map(sorted.map(r=>[r.id,r]))
 const filters=['All relevant','Known exploited','Ransomware','Pending review'] as const

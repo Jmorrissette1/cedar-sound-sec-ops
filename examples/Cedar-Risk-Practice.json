@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "mode": "simulated",
+  "environment": "Cedar Sound | Remediation exercise",
+  "asOf": "2026-12-29T20:00:00Z",
+  "inventory": [],
+  "findings": [
+    {
+      "id": "LAB-01",
+      "title": "Customer portal dependency",
+      "asset": "WEB-01",
+      "severity": "Critical",
+      "exposure": "Internet-facing",
+      "owner": "Applications",
+      "detected": "2026-12-29",
+      "due": "2027-01-01",
+      "status": "Open",
+      "action": "Retain the WAF rule during the emergency change window. Test and update the dependency.",
+      "verification": "Retest all public paths and attach a clean authenticated scan.",
+      "evidence": "Simulated assessment. All device roles, exposure and threat indicators are exercise assumptions.",
+      "risk": {
+        "applicability": "Confirmed",
+        "criticality": "High",
+        "sensitivity": "Sensitive",
+        "reachable": true,
+        "control": "Verified",
+        "patch": "Available",
+        "simulated": {
+          "cvss": 9.8,
+          "epss": 0.04,
+          "exploited": false,
+          "ransomware": false
+        },
+        "evidence": "Simulated validation of the specific WAF rule across all public paths.",
+        "validThrough": "2027-01-02"
+      }
+    },
+    {
+      "id": "LAB-02",
+      "title": "Directory service exposure",
+      "asset": "DC01",
+      "severity": "High",
+      "exposure": "Internal / privileged",
+      "owner": "Infrastructure",
+      "detected": "2026-12-29",
+      "due": "2027-01-01",
+      "status": "Open",
+      "action": "Restrict unnecessary access, monitor authentication and coordinate an expedited maintenance window.",
+      "verification": "Verify directory health, DNS and authentication after the update. Confirm with a rescan.",
+      "evidence": "Simulated assessment. All device roles, exposure and threat indicators are exercise assumptions.",
+      "risk": {
+        "applicability": "Confirmed",
+        "criticality": "Critical",
+        "sensitivity": "Sensitive",
+        "reachable": true,
+        "control": "None",
+        "patch": "Available",
+        "simulated": {
+          "cvss": 8.1,
+          "epss": 0.12,
+          "exploited": true,
+          "ransomware": false
+        }
+      }
+    },
+    {
+      "id": "LAB-03",
+      "title": "Finance workstation exposure",
+      "asset": "CFO-PC",
+      "severity": "High",
+      "exposure": "Internal",
+      "owner": "Endpoint team",
+      "detected": "2026-12-29",
+      "due": "2026-12-30",
+      "status": "Open",
+      "action": "Notify leadership, review endpoint telemetry and coordinate an urgent update. EDR is installed but prevention is unverified.",
+      "verification": "Check the installed build, rescan and review endpoint evidence before closure.",
+      "evidence": "Simulated assessment. All device roles, exposure and threat indicators are exercise assumptions.",
+      "risk": {
+        "applicability": "Confirmed",
+        "criticality": "High",
+        "sensitivity": "Sensitive",
+        "reachable": true,
+        "control": "Installed",
+        "patch": "Available",
+        "simulated": {
+          "cvss": 7.5,
+          "epss": 0.94,
+          "exploited": true,
+          "ransomware": true
+        }
+      }
+    },
+    {
+      "id": "LAB-04",
+      "title": "Internal reporting client",
+      "asset": "OPS-03",
+      "severity": "High",
+      "exposure": "Internal",
+      "owner": "Endpoint team",
+      "detected": "2026-12-29",
+      "due": "2027-01-05",
+      "status": "Open",
+      "action": "Stage and deploy the vendor update.",
+      "verification": "Confirm the updated build.",
+      "evidence": "Simulated assessment. All device roles, exposure and threat indicators are exercise assumptions.",
+      "risk": {
+        "applicability": "Confirmed",
+        "criticality": "Standard",
+        "sensitivity": "Standard",
+        "reachable": true,
+        "control": "None",
+        "patch": "Available",
+        "simulated": {
+          "cvss": 7.3,
+          "epss": 0.08,
+          "exploited": false,
+          "ransomware": false
+        }
+      }
+    },
+    {
+      "id": "LAB-05",
+      "title": "Training utility update",
+      "asset": "LAB-04",
+      "severity": "Medium",
+      "exposure": "Segmented",
+      "owner": "Lab operations",
+      "detected": "2026-12-29",
+      "due": "2027-01-28",
+      "status": "Open",
+      "action": "Schedule the update during lab maintenance.",
+      "verification": "Verify the package inventory.",
+      "evidence": "Simulated assessment. All device roles, exposure and threat indicators are exercise assumptions.",
+      "risk": {
+        "applicability": "Confirmed",
+        "criticality": "Standard",
+        "sensitivity": "Standard",
+        "reachable": true,
+        "control": "None",
+        "patch": "Available",
+        "simulated": {
+          "cvss": 5.5,
+          "epss": 0.02,
+          "exploited": false,
+          "ransomware": false
+        }
+      }
+    },
+    {
+      "id": "LAB-06",
+      "title": "Local documentation tool",
+      "asset": "LAB-05",
+      "severity": "Low",
+      "exposure": "Segmented",
+      "owner": "Lab operations",
+      "detected": "2026-12-29",
+      "due": "2027-03-29",
+      "status": "Open",
+      "action": "Include the fix in the next maintenance cycle.",
+      "verification": "Verify the installed version.",
+      "evidence": "Simulated assessment. All device roles, exposure and threat indicators are exercise assumptions.",
+      "risk": {
+        "applicability": "Confirmed",
+        "criticality": "Standard",
+        "sensitivity": "Standard",
+        "reachable": true,
+        "control": "None",
+        "patch": "Available",
+        "simulated": {
+          "cvss": 2.8,
+          "epss": 0.01,
+          "exploited": false,
+          "ransomware": false
+        }
+      }
+    }
+  ],
+  "identity": [],
+  "infrastructure": []
+}

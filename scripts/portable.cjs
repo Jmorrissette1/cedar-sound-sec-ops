@@ -9,10 +9,12 @@ for (const name of ['app/Intelligence.tsx','src/model.ts','src/visibility.ts','a
  const js=ts.transpileModule(src,{fileName:name,compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}}).outputText;
  fs.writeFileSync(path.join(base,name.replace(/\.tsx?$/,'.js')),js);
 }
-for(const moduleName of ['correlation','exploitation','scope']) fs.writeFileSync(path.join(base,'src/'+moduleName+'.js'),ts.transpileModule(
+for(const moduleName of ['correlation','exploitation','scope','risk','events']) fs.writeFileSync(path.join(base,'src/'+moduleName+'.js'),ts.transpileModule(
  fs.readFileSync('src/'+moduleName+'.ts','utf8').replaceAll("./correlation.ts'","./correlation'"),
  {compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}
 ).outputText);
+const modelPath=path.join(base,'src/model.js');
+fs.writeFileSync(modelPath,fs.readFileSync(modelPath,'utf8').replaceAll('./events.ts','./events.js'));
 fs.copyFileSync('data/intel.json',path.join(base,'data/intel.json'));
 fs.copyFileSync('data/demo.json',path.join(base,'data/demo.json'));
 fs.writeFileSync(path.join(base,'entry.js'),"import React from 'react';import{createRoot}from'react-dom/client';import Home from './app/page';createRoot(document.getElementById('root')).render(React.createElement(Home));");

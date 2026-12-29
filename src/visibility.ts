@@ -90,6 +90,7 @@ export function appendLab(base:Snapshot,incoming:Snapshot):Snapshot{
   const records=[...(incoming.evidence??[]),...local];
   const unsupported=incoming.identity.length>0&&(!local.length||incoming.identity.length!==2||
     !/7-zip/i.test(incoming.identity[1].name)||! /product code/i.test(incoming.identity[1].detail));
+  if(incoming.events?.length)throw Error('Use Event logs to add event files.');
   if(incoming.software?.length||!records.length||incoming.inventory.length||incoming.findings.length||incoming.infrastructure.length||unsupported)
     throw Error('Append accepts evidence-only lab files or the 7-Zip collector. Use Import snapshot to replace the view with a full snapshot.');
   const existing=collect(base);

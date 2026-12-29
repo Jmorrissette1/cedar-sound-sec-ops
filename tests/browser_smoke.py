@@ -14,7 +14,7 @@ with sync_playwright() as p:
  assert page.get_by_text('77 additional to 99% target').is_visible()
  assert page.locator('.recharts-line').count()>=2
  page.get_by_role('button',name='Start walkthrough').click()
- assert page.get_by_text('INTERVIEW WALKTHROUGH · 1 OF 8').is_visible()
+ assert page.get_by_text('INTERVIEW WALKTHROUGH · 1 OF 9').is_visible()
  page.get_by_role('button',name='Next: Visibility').click()
  assert page.get_by_role('heading',name='Visibility',exact=True).is_visible()
  page.get_by_role('button',name='Data sources',exact=True).click()
@@ -24,7 +24,7 @@ with sync_playwright() as p:
  page.locator('#target').fill('100')
  assert page.locator('.target-result strong').inner_text()=='85'
  page.get_by_role('button',name='Next: Vulnerabilities').click()
- page.get_by_label('Severity filter').select_option('Critical')
+ page.get_by_role('group',name='Severity filter').get_by_role('button',name='Critical').click()
  assert page.get_by_text('2 of 8 findings').is_visible()
  page.get_by_role('button',name='Exposed application dependency',exact=True).click()
  assert page.get_by_role('dialog').is_visible()
@@ -38,7 +38,10 @@ with sync_playwright() as p:
  assert d.value.suggested_filename=='cedar-sound-snapshot.json'
  page.get_by_role('button',name='Next: Threat intelligence').click()
  assert page.get_by_label('Search inventory intelligence').is_visible()
+ page.get_by_role('button',name='Next: Event logs').click()
+ assert page.get_by_role('heading',name='Event logs',exact=True).is_visible()
  page.get_by_role('button',name='Finish walkthrough').click()
+ page.get_by_role('navigation').get_by_role('button',name='Overview').click()
  fixture=json.load(open('data/demo.json'));fixture['findings']=[];fixture['mode']='lab-import'
  page.locator('input[type=file]').set_input_files({'name':'import.json','mimeType':'application/json','buffer':json.dumps(fixture).encode()})
  page.get_by_role('button',name='Alerts, 3 unread').click()
