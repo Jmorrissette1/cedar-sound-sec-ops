@@ -2,7 +2,7 @@
 
 Open the app with the sample dataset. State that the figures are fictional and the controls shown as designs are proposed. Explain the separate lab artifacts you actually validated; do not present synthetic figures as measurements.
 
-1. Overview (1 minute): business problem, operational baseline, KPI ownership and prioritized work.
+1. Overview and Visibility (1 minute). Explain the baseline, open one missing source and identify its next check. Use the separate software snapshot when showing lab evidence.
 2. Inventory (2 minutes): denominator, reconciliation, 90% coverage, 77 needed for 99%, legitimate exceptions and unmanaged-device follow-up. Mention PowerShell collection processing and model tests.
 3. Remediation (2 minutes): critical example, due-date risk and action plan, business criticality and exposure, change control, verification before closure. Exception review is not approval.
 4. Identity (2 minutes): least-privilege delegation, Conditional Access versus compliance, Win32 packaging, compromised account handling. Demonstrate actual Intune screenshots or lab exports only if you have them.

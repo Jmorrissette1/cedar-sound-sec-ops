@@ -1,10 +1,12 @@
+import {validateEvidence,type Evidence} from './visibility.ts';
 export const severities = ['Critical','High','Medium','Low'] as const;
 export const statuses = ['Open','In progress','Awaiting verification','Exception review','Verified'] as const;
 export type Severity = typeof severities[number];
 export type Status = typeof statuses[number];
 export type Inventory = {name:string;source:string;discovered:number;decommissioned:number;unsupported:number;enrolled:number};
-export type Finding = {id:string;title:string;asset:string;severity:Severity;exposure:string;owner:string;detected:string;due:string;status:Status;verifiedOn?:string;action:string;verification:string;evidence:string};
-export type Snapshot={schemaVersion:1;environment:string;mode:'simulated'|'lab-import';asOf:string;inventory:Inventory[];findings:Finding[];identity:{name:string;status:string;detail:string}[];infrastructure:{name:string;role:string;address:string;status:string;checks:string[]}[]};
+export type Finding = {id:string;cve?:string;title:string;asset:string;severity:Severity;exposure:string;owner:string;detected:string;due:string;status:Status;verifiedOn?:string;action:string;verification:string;evidence:string};
+export type Installation={displayName?:string;displayVersion?:string;architecture?:string;installDate?:string|null;publisher?:string;asset:string;vendor:string;product:string;version:string;source:string}
+export type Snapshot={schemaVersion:1;software?:Installation[];softwareCollection?:{scope:string;unreadable:number;unnamed:number};evidence?:Evidence[];environment:string;mode:'simulated'|'lab-import';asOf:string;inventory:Inventory[];findings:Finding[];identity:{name:string;status:string;detail:string}[];infrastructure:{name:string;role:string;address:string;status:string;checks:string[]}[]};
 const date = (v:unknown):v is string => typeof v==='string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && !isNaN(Date.parse(v)) && new Date(v+'T00:00:00Z').toISOString().slice(0,10)===v;
 const record = (v:unknown):v is Record<string,unknown> => v!==null && typeof v==='object' && !Array.isArray(v);
 const fields=(v:Record<string,unknown>, keys:string[])=>keys.every(k=>typeof v[k]==='string' && (v[k] as string).trim().length>0);
@@ -31,9 +33,21 @@ export function validateSnapshot(input:unknown):Snapshot {
   if(!Array.isArray(input.inventory)||!Array.isArray(input.findings)||!Array.isArray(input.identity)||!Array.isArray(input.infrastructure)) throw new Error('Snapshot must contain inventory, findings, identity and infrastructure arrays.');
   if(!input.inventory.every(r=>record(r)&&fields(r,['name','source'])&&['discovered','decommissioned','unsupported','enrolled'].every(k=>typeof r[k]==='number'))) throw new Error('Invalid inventory row.');
   if(!input.findings.every(f=>record(f)&&fields(f,['id','title','asset','severity','exposure','owner','action','verification','evidence','status'])&&severities.includes(f.severity as Severity)&&statuses.includes(f.status as Status)&&date(f.detected)&&f.detected<=(input.asOf as string).slice(0,10)&&date(f.due)&&f.due>=f.detected&&(f.verifiedOn===undefined||(f.status==='Verified'&&date(f.verifiedOn)&&f.verifiedOn>=f.detected&&f.verifiedOn<=(input.asOf as string).slice(0,10))))) throw new Error('Invalid finding record.');
+  if(input.findings.some(f=>f.cve!==undefined&&(typeof f.cve!=='string'||!/^CVE-\d{4}-\d{4,}$/i.test(f.cve)))) throw Error('Use a single CVE identifier per finding or omit the cve field.');
   if(new Set(input.findings.map(f=>f.id)).size!==input.findings.length) throw new Error('Duplicate finding IDs.');
   if(!input.identity.every(r=>record(r)&&fields(r,['name','status','detail']))) throw new Error('Invalid identity row.');
   if(!input.infrastructure.every(r=>record(r)&&fields(r,['name','role','address','status'])&&Array.isArray(r.checks)&&r.checks.every(c=>typeof c==='string'))) throw new Error('Invalid infrastructure row.');
+  if(input.software!==undefined&&(!Array.isArray(input.software)||input.software.length>1500||
+    !input.software.every(r=>record(r)&&fields(r,['asset','vendor','product','version','source']))))
+    throw Error('Supply up to 1,500 software records with an asset, vendor, product, version and source.')
+  if(Array.isArray(input.software)&&input.software.some(r=>
+    ['displayName','displayVersion','architecture','publisher'].some(key=>r[key]!==undefined&&typeof r[key]!=='string')||
+    (r.installDate!=null&&!date(r.installDate))))throw Error('Invalid software metadata or installation date.')
+  const meta=input.softwareCollection
+  if(meta!==undefined&&(!record(meta)||!fields(meta,['scope'])||!Array.isArray(input.software)||
+   ![meta.unreadable,meta.unnamed].every(n=>typeof n==='number'&&Number.isSafeInteger(n)&&n>=0)))
+    throw Error('Invalid software collection summary.')
+  if (input.evidence!==undefined)validateEvidence(input.evidence);
   coverage(input.inventory as Inventory[]);
   return input as unknown as Snapshot;
 }

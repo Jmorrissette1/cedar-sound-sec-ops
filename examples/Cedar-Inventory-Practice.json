@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "environment": "Cedar Sound | Inventory exercise",
+  "mode": "simulated",
+  "asOf": "2026-12-28T20:00:00Z",
+  "inventory": [],
+  "findings": [],
+  "identity": [],
+  "infrastructure": [],
+  "software": [
+    {
+      "asset": "SIM-PC-01",
+      "vendor": "7-Zip",
+      "product": "7-Zip",
+      "version": "24.08",
+      "source": "Simulated registry"
+    },
+    {
+      "asset": "SIM-PC-02",
+      "vendor": "7-Zip",
+      "product": "7-Zip",
+      "version": "26.06",
+      "source": "Simulated registry"
+    },
+    {
+      "asset": "SIM-PC-03",
+      "vendor": "Cedar Sound",
+      "product": "Example app",
+      "version": "1.0",
+      "source": "Simulated registry"
+    }
+  ]
+}

@@ -14,7 +14,11 @@ with sync_playwright() as p:
  assert page.get_by_text('77 additional to 99% target').is_visible()
  assert page.locator('.recharts-line').count()>=2
  page.get_by_role('button',name='Start walkthrough').click()
- assert page.get_by_text('INTERVIEW WALKTHROUGH · 1 OF 6').is_visible()
+ assert page.get_by_text('INTERVIEW WALKTHROUGH · 1 OF 8').is_visible()
+ page.get_by_role('button',name='Next: Visibility').click()
+ assert page.get_by_role('heading',name='Visibility',exact=True).is_visible()
+ page.get_by_role('button',name='Data sources',exact=True).click()
+ assert page.get_by_role('heading',name='Active Directory',exact=True).is_visible()
  page.get_by_role('button',name='Next: Asset inventory').click()
  assert page.get_by_role('heading',name='Asset inventory',exact=True).is_visible()
  page.locator('#target').fill('100')
@@ -32,13 +36,19 @@ with sync_playwright() as p:
  with page.expect_download() as d:
   page.get_by_role('button',name='Export snapshot JSON').click()
  assert d.value.suggested_filename=='cedar-sound-snapshot.json'
+ page.get_by_role('button',name='Next: Threat intelligence').click()
+ assert page.get_by_label('Search inventory intelligence').is_visible()
  page.get_by_role('button',name='Finish walkthrough').click()
  fixture=json.load(open('data/demo.json'));fixture['findings']=[];fixture['mode']='lab-import'
  page.locator('input[type=file]').set_input_files({'name':'import.json','mimeType':'application/json','buffer':json.dumps(fixture).encode()})
- page.get_by_text('No finding records supplied.',exact=False).wait_for()
+ page.get_by_role('button',name='Alerts, 3 unread').click()
+ page.get_by_role('heading',name='No finding records supplied').wait_for()
+ page.get_by_role('button',name='Back to Overview').click()
+ assert page.get_by_role('button',name='Alerts',exact=True).is_visible()
  page.locator('input[type=file]').set_input_files({'name':'invalid.json','mimeType':'application/json','buffer':b'{}'})
  page.get_by_text('Unsupported snapshot schema',exact=False).wait_for()
  page.get_by_role('navigation').get_by_role('button',name='Program governance').click()
+ page.once('dialog',lambda d:d.accept())
  page.get_by_role('button',name='Restore demo data').click()
  page.get_by_role('navigation').get_by_role('button',name='Overview').click()
  page.set_viewport_size({'width':390,'height':844})

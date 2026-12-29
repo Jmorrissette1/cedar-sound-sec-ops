@@ -212,5 +212,103 @@
         "Restore exercise"
       ]
     }
+  ],
+  "evidence": [
+    {
+      "area": "discovery",
+      "source": "ad",
+      "subject": "On-premises computers",
+      "status": "Observed",
+      "detail": "Simulated directory export includes workstation and server records. Check retired computer objects before reconciliation.",
+      "observedAt": "2026-12-28T07:00:00Z"
+    },
+    {
+      "area": "discovery",
+      "source": "entra",
+      "subject": "Registration review",
+      "status": "Action needed",
+      "detail": "Two similar device names need an identity check. Compare device IDs before assigning software.",
+      "observedAt": "2026-12-28T08:00:00Z"
+    },
+    {
+      "area": "discovery",
+      "source": "azure",
+      "subject": "Cloud workload discovery",
+      "status": "Observed",
+      "detail": "65 workloads appear in the reconciled inventory. Review ephemeral resources at the next collection.",
+      "observedAt": "2026-12-28T09:00:00Z"
+    },
+    {
+      "area": "inventory",
+      "source": "graph",
+      "subject": "Managed device export",
+      "status": "Observed",
+      "detail": "Use stable identifiers to reconcile Intune records with the directory. Enrollment coverage uses the separate reconciled inventory.",
+      "observedAt": "2026-12-28T10:00:00Z"
+    },
+    {
+      "area": "compliance",
+      "source": "intune",
+      "subject": "Encryption policy \u00b7 pilot devices",
+      "status": "Unconfirmed",
+      "detail": "One pilot device reported compliant. The per-setting encryption result is missing.",
+      "observedAt": "2026-12-28T11:00:00Z"
+    },
+    {
+      "area": "software",
+      "source": "powershell",
+      "subject": "FIN-04 \u00b7 Archive utility",
+      "status": "Observed",
+      "detail": "The inventory identified a legacy release. Verify the affected version range before assigning remediation.",
+      "observedAt": "2026-12-28T12:00:00Z"
+    },
+    {
+      "area": "assessment",
+      "source": "scanner",
+      "subject": "External service scan",
+      "status": "Action needed",
+      "detail": "Review the critical exposure in the finding register. No evidence of compromise was supplied.",
+      "observedAt": "2026-12-28T13:00:00Z"
+    },
+    {
+      "area": "assessment",
+      "source": "defender",
+      "subject": "Endpoint coverage review",
+      "status": "Observed",
+      "detail": "Compare recent endpoint reports against the eligible device inventory.",
+      "observedAt": "2026-12-28T14:00:00Z"
+    },
+    {
+      "area": "risk",
+      "source": "kev",
+      "subject": "Prioritization exercise",
+      "status": "Unconfirmed",
+      "detail": "Check advisory identifiers for exploitation in the wild. No actual KEV match is asserted.",
+      "observedAt": "2026-12-28T15:00:00Z"
+    },
+    {
+      "area": "remediation",
+      "source": "updates",
+      "subject": "Pilot update ring",
+      "status": "Action needed",
+      "detail": "One update is pending a reboot. Check the installation result and re-scan before expanding.",
+      "observedAt": "2026-12-28T16:00:00Z"
+    },
+    {
+      "area": "governance",
+      "source": "review",
+      "subject": "Risk review",
+      "status": "Observed",
+      "detail": "An exception request needs a named approver and expiry date.",
+      "observedAt": "2026-12-28T17:00:00Z"
+    },
+    {
+      "area": "reporting",
+      "source": "review",
+      "subject": "Weekly operations review",
+      "status": "Observed",
+      "detail": "Brief leaders on coverage, due dates and missing telemetry.",
+      "observedAt": "2026-12-28T18:00:00Z"
+    }
   ]
 }

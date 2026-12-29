@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "mode": "simulated",
+  "environment": "SIM-PC-01 | Machine software registrations",
+  "asOf": "2026-12-29T20:47:33Z",
+  "inventory": [],
+  "findings": [],
+  "identity": [],
+  "infrastructure": [],
+  "software": [
+    {
+      "asset": "SIM-PC-01",
+      "vendor": "7-Zip",
+      "product": "7-Zip",
+      "version": "24.08.00.0",
+      "source": "HKLM Uninstall / Registry64",
+      "displayName": "7-Zip 24.08 (x64 edition)",
+      "publisher": "Igor Pavlov",
+      "displayVersion": "24.08.00.0",
+      "architecture": "x64",
+      "installDate": "2024-12-01"
+    },
+    {
+      "asset": "SIM-PC-01",
+      "vendor": "7-Zip",
+      "product": "7-Zip",
+      "version": "26.06",
+      "source": "HKLM Uninstall / Registry32",
+      "displayName": "7-Zip 26.06 (x86 edition)",
+      "publisher": "Igor Pavlov",
+      "displayVersion": "26.06",
+      "architecture": "x86",
+      "installDate": null
+    },
+    {
+      "asset": "SIM-PC-01",
+      "vendor": "Cedar Sound",
+      "product": "Training App",
+      "version": "Unknown",
+      "source": "HKLM Uninstall / Registry32",
+      "displayName": "Training App",
+      "publisher": "Cedar Sound",
+      "displayVersion": "",
+      "architecture": "Unknown",
+      "installDate": null
+    }
+  ],
+  "softwareCollection": {
+    "scope": "Machine uninstall registrations",
+    "unreadable": 0,
+    "unnamed": 1
+  }
+}
