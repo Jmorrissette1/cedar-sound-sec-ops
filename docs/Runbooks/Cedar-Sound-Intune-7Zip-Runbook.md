@@ -2,7 +2,7 @@
 
 **Runbook 03 · Microsoft 365 engineering · In progress**  
 **Target** WS02 only · **Package** Windows app (Win32) · **Proposed source** vendor x64 MSI  
-**Resume at Step 1.** No package, assignment, installation or removal has been verified yet.
+**Resume at Step 1.** Confirm the device name, architecture and shell bitness, then verify pilot membership. No package, assignment, installation or removal has been verified yet.
 
 > **Decision to explain:** Can I deploy a machine-wide app to this VM without changing its Windows sign-in? WS02 is registered with Entra and enrolled in Intune. Microsoft supports registered devices for this workflow and directs us to use System install behavior. Keep the current identity configuration for this pilot. Revisit the separate Entra join objective if Casey needs to sign in to Windows.
 
@@ -51,7 +51,23 @@ Record the timestamp with its time zone if known. Keep raw identifiers and accou
 
 ## 1 · Scope the pilot and capture the before state
 
-**Question:** Could an existing copy of 7-Zip make a failed deployment look successful?
+**Why capture the before state?** Intune can detect an existing installation before it runs the installer. A baseline helps distinguish a new deployment from software that was already present.
+
+| Pre-install check reported for WS02 | Result | Interpretation |
+| --- | --- | --- |
+| `Test-Path` for `7-Zip\7z.exe` under `$env:ProgramFiles` | `False` | The executable was absent at the path tested. |
+| Machine uninstall entries matching `7-Zip*` under the standard and WOW6432Node paths | `0` | The query returned no matching entries. Per-user and portable copies are outside this check. |
+
+**Next check** — Confirm the original shell and device in the same window. If the shell was 32-bit or the original window was closed, repeat the full baseline below in 64-bit PowerShell so the file and registry views are unambiguous.
+
+```powershell
+$Computer = Get-CimInstance -ClassName Win32_ComputerSystem
+[pscustomobject]@{
+    Device     = $Computer.Name
+    SystemType = $Computer.SystemType
+    Shell64Bit = [Environment]::Is64BitProcess
+}
+```
 
 **WS02 · 64-bit PowerShell.** This block only reads local state. Run it before installing anything.
 
@@ -78,7 +94,13 @@ $Installed | Select-Object -Property @('DisplayName', 'DisplayVersion')
 
 **Portal · before any assignment.** Confirm the lab tenant, pilot license, app administration rights and current device check-in. Verify the saved user enrollment scope includes the intended pilot group. Confirm supported Windows build and enrollment prerequisites. In Entra, create or verify an assigned Security group named `CS-Intune-App-Pilot-Devices`. Add only the WS02 device object. Compare the Entra device ID with its Intune record privately. Stop if the identity is ambiguous. Check one device, zero users and no nested groups.
 
-**Why two groups?** The enrollment user group controls who can auto-enroll. A separate device group limits this software deployment to one VM even if Casey has other devices. A System installation affects all users of this VM. A real personally owned endpoint would require the organization's BYOD and consent review.
+**Scope decision · WS02 only**
+
+- **Enrollment** — Keep the user group for determining who can auto-enroll.
+- **Assignment** — Plan a Required assignment to the device group. Targeting Casey could bring other eligible managed devices into scope. Signing in alone does not trigger installation on every computer.
+- **Execution** — Choose System for this Entra-registered VM. The installer runs in the machine context and our machine-wide installation affects all users of WS02. Review BYOD policy and consent before any comparable rollout to personal devices.
+
+**How I would explain the decision** — “I wanted the first deployment to affect one VM. I chose a device group so I could verify exactly which machine was in scope, test installation and removal, and decide whether to expand the rollout.”
 
 ## 2 · Source and inspect the installer
 
@@ -224,7 +246,9 @@ Only mark a row complete once you have the evidence. The initial rows reflect la
 | --- | --- | --- |
 | Workspace and edition | Observed | Folder names and EnterpriseEval output |
 | Device identity and enrollment | Observed | Three dsregcmd fields and a sanitized Graph row for WS02 |
-| Target readiness | Pending | Architecture, supported build review, pre-install state, exact group scope |
+| Pre-install checks | Observed | Expected file returned False and the machine uninstall query returned 0 matches. Confirm shell bitness. |
+| Assignment design | Decided | Device group for WS02 only. Keep user enrollment scope separate. |
+| Target readiness | Pending | Device name, x64 architecture, 64-bit shell, supported build review and exact group membership |
 | Source review | Pending | Release, filenames, official origins, verification outcome and input hashes |
 | Local rehearsal | Pending | Install and removal exit codes, product code, version and clean recheck |
 | Package | Pending | Tool version, package name, size and hash |
