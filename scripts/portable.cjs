@@ -17,6 +17,8 @@ const modelPath=path.join(base,'src/model.js');
 fs.writeFileSync(modelPath,fs.readFileSync(modelPath,'utf8').replaceAll('./events.ts','./events.js'));
 fs.copyFileSync('data/intel.json',path.join(base,'data/intel.json'));
 fs.copyFileSync('data/demo.json',path.join(base,'data/demo.json'));
+fs.writeFileSync(path.join(base,'app/KnowledgeBase.js'),ts.transpileModule(fs.readFileSync('app/KnowledgeBase.tsx','utf8'),{fileName:'app/KnowledgeBase.tsx',compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}}).outputText);
+fs.copyFileSync('app/kb-data.json',path.join(base,'app/kb-data.json'));
 fs.writeFileSync(path.join(base,'entry.js'),"import React from 'react';import{createRoot}from'react-dom/client';import Home from './app/page';createRoot(document.getElementById('root')).render(React.createElement(Home));");
 webpack.webpack({mode:'production',entry:path.join(base,'entry.js'),output:{path:base,filename:'client.js',publicPath:''},
  module:{rules:[{test:/js$/,resolve:{fullySpecified:false}}]},devtool:false,optimization:{minimize:false},performance:{hints:false}},(err,stats)=>{
